@@ -1,6 +1,6 @@
 {
 	"name": "mckio-skills",
-	"version": "0.5.0",
+	"version": "0.6.0",
 	"description": "Mathias' agent skills: the house stack written down \u2014 Turborepo + Bun, Next App Router, @mrpc/core, @mckio/utils, Biome \u2014 so every repo gets built the same way.",
 	"author": {
 		"name": "Mathias Kolberg",

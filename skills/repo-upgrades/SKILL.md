@@ -171,7 +171,7 @@ Each line is one commit, and every step ends green. Adjust to the repo, keep the
 12. **Shared packages** — extract schemas/types once two workspaces want them.
 13. **CI** — refresh or delete stale workflows; add typecheck + lint.
 14. **Dead weight** — see below.
-15. **READMEs** — root + one per workspace, last, when the structure has stopped moving.
+15. **READMEs** — root + one per workspace, last, when the structure has stopped moving. Call the Skill tool with `readmes`; see below.
 
 ## Dead weight
 
@@ -215,7 +215,11 @@ Watch for **phantom dependencies** while you're in there — an old app often im
 
 ## READMEs
 
-**Run the `readmes` skill.** It owns the house README style and writes the set — root plus one per workspace — and it ends with a link and command check. Writing them by hand from here duplicates a style guide that will drift.
+**Call the Skill tool with `readmes`.** Do not write them from this skill.
+
+`readmes` owns the house README style, writes the whole set (root plus one per workspace), audits anything already there for the sections that have gone stale, and finishes by checking every relative link, every command against its `package.json` and every path against the filesystem. It asks its own questions first — who is reading, and whether the existing README has anything worth keeping.
+
+Writing them by hand from here means a second copy of a style guide, and the two drift. The only thing this skill owes `readmes` is a repo that has stopped moving: run it once the rest of the step list is green and committed.
 
 ## Code conventions
 

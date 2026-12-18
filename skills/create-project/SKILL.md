@@ -104,7 +104,7 @@ Always asked, always first.
 | 6 | **Biome?** | Yes | Tabs, double quotes, replaces Prettier and ESLint. There is no second option in this house, but ask once so a deliberate no is possible. |
 | 7 | **CI?** | Yes | Build + typecheck + lint on push and PR. `mckio new repo` asks this too; if it wrote one, leave it alone. `assets/ci.yml` is the fallback — drop the Lint step if Q6 was no, and swap the setup action if Q2 was not Bun. |
 | 8 | **Licence and visibility?** | MIT, public | `assets/LICENSE` with the current year and the repo owner's name, taken from the root `package.json` `author` or the git config. Private repo means no licence file and a shorter README. |
-| 9 | **READMEs?** | Yes, root + one per workspace | Written **last**, once the structure stops moving, by the `readmes` skill. |
+| 9 | **READMEs?** | Yes, root + one per workspace | Written **last**, once the structure stops moving, by the `readmes` skill (step 7). `mckio new` writes a first pass; `readmes` refreshes it. |
 
 Do not ask about Turborepo, TypeScript, `~/` aliases, kebab-case files, named exports or zod. Those are not decisions.
 
@@ -164,9 +164,15 @@ One commit per step. Every step ends green.
 4. **Shared packages** — `mckio new package <name>`, and only the ones a second workspace actually needs now.
 5. **The app itself** — the first step this skill writes by hand. Features, routes, the domain. Match the shapes the generator established; `references/` is what they are.
 6. **CI** — `assets/ci.yml` if `mckio new repo` did not already write one.
-7. **READMEs** — root plus one per workspace, last. **Run the `readmes` skill**; it owns the style and the checks.
+7. **READMEs** — root plus one per workspace, last. **Call the Skill tool with `readmes`**; see below.
 
 Steps 1–4 are the CLI. The skill's own work is the grilling before them and step 5 after.
+
+### Step 7 belongs to `readmes`
+
+**Call the Skill tool with `readmes`.** It owns the house README style, writes the root plus one per workspace, and finishes by checking every relative link, every command against its `package.json` and every path against the filesystem.
+
+`mckio new` already writes a README per workspace, so this is usually a **refresh, not a blank page** — tell `readmes` what the generator produced, and it audits rather than rewrites. Run it last, once the structure has stopped moving: a README written mid-scaffold documents a shape that no longer exists.
 
 `references/` describes what `mckio new` emits. Read the relevant one **when extending a generated app** (step 5), so new code matches what the generator established — and read it as the spec to write by hand if the CLI is unavailable:
 
