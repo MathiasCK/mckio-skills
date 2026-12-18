@@ -1,6 +1,6 @@
 ---
 name: create-project
-description: Scaffold a brand-new repo on Mathias' house stack — Turborepo + Bun workspaces (apps/ + packages/), Next.js App Router apps, Cloudflare Workers, Hono APIs and shared packages, with Biome, zod, ~/ imports, @mrpc/core, @mckio/utils, @mckio/next/seo and emoji-rich READMEs. Grills you about the shape first, then builds it one commit at a time. Use when starting something from nothing — "new project", "new repo", "scaffold", "set up a monorepo", "create a next app", "spin up a worker", "bootstrap", "a pnpm monorepo" — or when an existing empty directory needs a stack.
+description: Scaffold a brand-new repo on the house stack — Turborepo + Bun workspaces (apps/ + packages/), Next.js App Router apps, Cloudflare Workers, Hono APIs and shared packages, with Biome, zod, ~/ imports, @mrpc/core, @mckio/utils, @mckio/next/seo and emoji-rich READMEs. Grills you about the shape first, then builds it one commit at a time. Use when starting something from nothing — "new project", "new repo", "scaffold", "set up a monorepo", "create a next app", "spin up a worker", "bootstrap", "a pnpm monorepo" — or when an existing empty directory needs a stack.
 ---
 
 # Create project — a new repo on the house stack
@@ -15,9 +15,9 @@ Two rules override everything below.
 > ### 2. Never commit. One step, then stop.
 > **Do not run `git commit`. Not once, not "just this one".** A commit made from here carries a
 > `Co-Authored-By: Claude` trailer and GitHub then shows Claude as a co-author — on public repos
-> that are being shown to employers. Mathias runs every commit himself.
+> that are being shown to employers. The author runs every commit themselves.
 >
-> So: do **one** self-contained step, `git add` it, then stop and hand him the message:
+> So: do **one** self-contained step, `git add` it, then stop and hand over the message:
 >
 > ```
 > Step 2/7 done — apps/web scaffolded, dev server boots.
@@ -27,9 +27,9 @@ Two rules override everything below.
 >   Add the web app
 > ```
 >
-> Then **wait for him to say it's committed** before starting the next step. A step must leave the
+> Then **wait to be told it's committed** before starting the next step. A step must leave the
 > repo in a working state (the repo's own `typecheck` and `lint` scripts pass), and `git init` plus the
-> first commit is his too — scaffold into the directory, stage, hand it over.
+> first commit belongs to the user too — scaffold into the directory, stage, hand it over.
 
 ## Grilling the shape
 
@@ -47,11 +47,11 @@ Borrowed from `grilling`, and the format is not optional. Work the decision tree
 ➡️ <your recommended answer>
 ```
 
-Word every question so that **"yes" accepts your recommendation**. Mathias should be able to answer a whole round with "yes, yes, 2, yes".
+Word every question so that **"yes" accepts your recommendation**. A whole round should be answerable with "yes, yes, 2, yes".
 
-**Finding facts is your job, never his.** Anything the filesystem can answer — is this directory empty, is there a git remote, which Next version is current, what did the last repo pin — you look up before asking. The *decisions* are his; the *facts* are yours.
+**Finding facts is your job, never the user's.** Anything the filesystem can answer — is this directory empty, is there a git remote, which Next version is current, what did the last repo pin — you look up before asking. The *decisions* are theirs; the *facts* are yours.
 
-The session is done when the frontier is empty. Then write the plan as a numbered step list, and only start building once he confirms.
+The session is done when the frontier is empty. Then write the plan as a numbered step list, and only start building once it is confirmed.
 
 ### Round 1 — the repo
 
@@ -61,19 +61,19 @@ Always asked, always first.
 |---|---|---|---|
 | 1 | **Monorepo, or single package?** | Monorepo | `apps/*` + `packages/*` even for one app, because the second workspace always arrives and retrofitting the layout is a day. A published library (`@mckio/*` style, one package, `src/` + `scripts/release.ts`) is the real exception — ask which it is. |
 | 2 | **Package manager?** | Bun | `bun@1.2.16`, text `bun.lock`, `bunfig.toml`. pnpm is a real answer when something in the stack needs it — a Node runtime that chokes on Bun's hoisting, a deploy target that only accepts `pnpm-lock.yaml`, a repo someone else will run. npm and yarn are not answers. **A non-Bun answer changes the root scaffold, the CI and the scripts** — see *If not Bun* in `references/monorepo.md` before writing anything. |
-| 3 | **`apps/` + `packages/`, or different names?** | `apps/` + `packages/` | Every repo he owns uses exactly these two. Offer the alternative, expect "yes". |
+| 3 | **`apps/` + `packages/`, or different names?** | `apps/` + `packages/` | Every repo on this stack uses exactly these two. Offer the alternative, expect "yes". |
 | 4 | **Scope name?** | `@<repo-name>` | Workspaces are `@<scope>/web`, `@<scope>/worker`. Root `package.json` is `"name": "@<scope>"`, private, no version. |
 | 5 | **Which workspaces, to start?** | Ask, don't guess | The answer drives every later round. "A Next app and a worker" is a complete answer; so is "just a Next app". |
 | 6 | **Biome?** | Yes | Tabs, double quotes, replaces Prettier and ESLint. There is no second option in this house, but ask once so a deliberate no is possible. |
 | 7 | **CI?** | Yes, `assets/ci.yml` | Build + typecheck + lint on push and PR. Drop the Lint step if Q6 was no, and swap the setup action if Q2 was not Bun. |
-| 8 | **Licence and visibility?** | MIT, public | `assets/LICENSE` with the year and `Mathias Kolberg`. Private repo means no licence file and a shorter README. |
-| 9 | **READMEs?** | Yes, root + one per workspace | Written **last**, once the structure stops moving. See `references/readme-style.md` in `repo-upgrades`, or ask for the short version. |
+| 8 | **Licence and visibility?** | MIT, public | `assets/LICENSE` with the current year and the repo owner's name, taken from the root `package.json` `author` or the git config. Private repo means no licence file and a shorter README. |
+| 9 | **READMEs?** | Yes, root + one per workspace | Written **last**, once the structure stops moving, by the `readmes` skill. |
 
 Do not ask about Turborepo, TypeScript, `~/` aliases, kebab-case files, named exports or zod. Those are not decisions.
 
 ### Round 2 — each app, one block per app
 
-Unlocked by Q5. If he named two apps, ask both blocks in the same round.
+Unlocked by Q5. If two apps were named, ask both blocks in the same round.
 
 **For a Next.js app:**
 
@@ -102,18 +102,18 @@ Unlocked by Q5. If he named two apps, ask both blocks in the same round.
 
 ### Round 3 — whatever rounds 1 and 2 opened
 
-Database and ORM (Drizzle + Neon is the default when one is needed), secrets (Doppler via `mckio env:pull`), a `docs/` app (Astro + Starlight, like `@emeline/docs` — default no for a single-app repo), analytics, anything he mentioned in passing. Keep going until the frontier is empty.
+Database and ORM (Drizzle + Neon is the default when one is needed), secrets (Doppler via `mckio env:pull`), a `docs/` app (Astro + Starlight — default no for a single-app repo), analytics, anything mentioned in passing. Keep going until the frontier is empty.
 
 ## House packages
 
-Reach for these before anything off npm. They live in `~/Documents` as well as on npm — **read the source there** when an API question comes up, because the published README can lag.
+Reach for these before a third-party equivalent. They are published on npm — **read the package's own README or source** when an API question comes up rather than guessing.
 
-| Package | Pin | Source | For |
-|---|---|---|---|
-| `@mrpc/core` | `0.5.0` | `~/Documents/mrpc` | End-to-end typed RPC. `init()` and `RPCError` from the root, `/client` and `/server` subpaths |
-| `@mckio/utils` | `0.4.0` | `~/Documents/mckio-utils` | `tryCatch`, `AsyncReturnType`; `createLogger` behind `@mckio/utils/logger` |
-| `@mckio/next` | `0.2.0` | `~/Documents/mckio-next` | `createSeo()` at `@mckio/next/seo` |
-| `@mckio/cli` | `0.1.0` | `~/Documents/mckio-cli` | `mckio env:pull` for Doppler secrets |
+| Package | Pin | What it gives you |
+|---|---|---|
+| `@mrpc/core` | `0.5.0` | End-to-end typed RPC, zero dependencies. `init()` and `RPCError` from the root, plus `/client` and `/server` subpaths |
+| `@mckio/utils` | `0.4.0` | `tryCatch` and `AsyncReturnType` from the root; `createLogger` behind `@mckio/utils/logger`, so importing the logger doesn't drag it into a bundle that only wanted `tryCatch` |
+| `@mckio/next` | `0.2.0` | `createSeo()` at `@mckio/next/seo` — canonical + hreflang alternates, OG/Twitter metadata, localized sitemap and robots, JSON-LD builders |
+| `@mckio/cli` | `0.1.0` | `mckio env:pull` — a Doppler config into a local env file, atomically and `0600` |
 
 Runtimes pin to **Bun `1.2.16`** (unless round 1 said otherwise), **Biome `2.6.11`**, **Turborepo `^2.11`**. Check npm for the current Next, React and Wrangler rather than copying a version out of this file.
 
@@ -127,7 +127,7 @@ One commit per step. Every step ends green.
 4. **Remaining apps** — one commit each, same treatment.
 5. **Shared packages** — only the ones a second workspace actually needs now.
 6. **CI** — `.github/workflows/ci.yml`.
-7. **READMEs** — root plus one per workspace, last.
+7. **READMEs** — root plus one per workspace, last. **Run the `readmes` skill**; it owns the style and the checks.
 
 Shapes for every file in steps 1–5 are in `references/`. Read the one you need before writing:
 

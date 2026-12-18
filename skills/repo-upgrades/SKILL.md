@@ -1,12 +1,12 @@
 ---
 
 name: repo-upgrades
-description: Modernize an older personal/portfolio repo onto Mathias' current house stack — Turborepo + Bun workspaces (apps/ + packages/), Next.js (App Router) instead of Vite/CRA, Jotai + TanStack Query, @mrpc/core + ofetch for data, @mckio/utils (tryCatch, AsyncReturnType), @mckio/next/seo, Biome instead of Prettier/ESLint, ~/ path alias, thin page.tsx re-exports, .vscode setup and emoji-rich READMEs. Use when the user wants to "freshen up", "modernize", "upgrade", "rewrite" or "migrate" one of their own repos, move an app off Vite to Next, convert a single-package repo into a monorepo, or says a project "is old and needs a refresh".
+description: Modernize an older personal/portfolio repo onto the house stack — Turborepo + Bun workspaces (apps/ + packages/), Next.js (App Router) instead of Vite/CRA, Jotai + TanStack Query, @mrpc/core + ofetch for data, @mckio/utils (tryCatch, AsyncReturnType), @mckio/next/seo, Biome instead of Prettier/ESLint, ~/ path alias, thin page.tsx re-exports, .vscode setup and emoji-rich READMEs. Use when the user wants to "freshen up", "modernize", "upgrade", "rewrite" or "migrate" one of their own repos, move an app off Vite to Next, convert a single-package repo into a monorepo, or says a project "is old and needs a refresh".
 ---
 
 # Repo upgrades — the house stack
 
-A 2–3 year old repo gets rebuilt onto the stack Mathias uses today. The point is a repo that reads as **current work**, not a museum piece: same layout, same tooling, same conventions as `@resume` and `@emeline`, so every repo on the GitHub profile looks like one hand.
+A 2–3 year old repo gets rebuilt onto the stack in use today. The point is a repo that reads as **current work**, not a museum piece: same layout, same tooling, same conventions as every other repo, so a GitHub profile looks like one hand.
 
 Two rules override everything below.
 
@@ -17,9 +17,9 @@ Two rules override everything below.
 >
 > **Do not run `git commit`. Not once, not "just this one".** A commit made from here carries a
 > `Co-Authored-By: Claude` trailer and GitHub then shows Claude as a co-author — on public repos
-> that are being shown to employers. Mathias runs every commit himself.
+> that are being shown to employers. The author runs every commit themselves.
 >
-> So: do **one** self-contained step, `git add` it, then stop and hand him the message:
+> So: do **one** self-contained step, `git add` it, then stop and hand over the message:
 >
 > ```
 > Step 3/9 done — Biome replaces Prettier + ESLint.
@@ -29,10 +29,10 @@ Two rules override everything below.
 >   Replace Prettier and ESLint with Biome
 > ```
 >
-> Then **wait for him to say it's committed** before starting the next step. Staging is welcome —
-> it makes his `git commit -m "…"` one command. A step must leave the repo in a working state
+> Then **wait to be told it's committed** before starting the next step. Staging is welcome —
+> it makes the user's `git commit -m "…"` one command. A step must leave the repo in a working state
 > (`bun run typecheck` and `bun run lint` pass, or the step says explicitly why not yet). Sketch
-> the full step list up front so he can see the shape of the work.
+> the full step list up front so the shape of the work is visible.
 
 ## Questions to ask first
 
@@ -40,8 +40,8 @@ Use `AskUserQuestion`. Skip a question only when the repo already answers it una
 
 | Ask                                   | Why it matters                                                                                                                                                                                                                                                                                                   |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Tailwind, or plain CSS?**           | Never assume. Tailwind v4 + shadcn/ui matches `@resume/builder` and `@emeline/dashboard`; plain CSS follows `~/.claude/rules/style.md` (native nesting, mobile-first, neutral palette). Existing Tailwind classes in the old app usually make Tailwind the cheap answer — say so, still ask.                     |
-| **A `docs/` app?**                    | `apps/docs` = Astro + Starlight mirroring every workspace README into one searchable site (see `@emeline/docs`), vs. READMEs only. Default to READMEs-only for a single-app repo; always ask.                                                                                                                    |
+| **Tailwind, or plain CSS?**           | Never assume. Tailwind v4 + shadcn/ui is the default for anything with a dashboard in it; plain CSS follows `~/.claude/rules/style.md` (native nesting, mobile-first, neutral palette). Existing Tailwind classes in the old app usually make Tailwind the cheap answer — say so, still ask.                     |
+| **A `docs/` app?**                    | `apps/docs` = Astro + Starlight mirroring every workspace README into one searchable site, vs. READMEs only. Default to READMEs-only for a single-app repo; always ask.                                                                                                                    |
 | **What happens to a non-TS backend?** | A .NET/Go/Python server can be (a) rewritten in TS — Next + mrpc + Drizzle + Neon + Better Auth, (b) kept and wrapped — mrpc handlers call it with `ofetch`, so the client stays end-to-end typed, or (c) kept and version-bumped too. (b) keeps a polyglot story on the profile; (a) gives the cleanest deploy. |
 | **Deploy target?**                    | Vercel for Next apps is the default. Ask if anything else (Cloudflare Workers, Azure) is already wired up — old CI workflows usually tell you, and they need updating or deleting.                                                                                                                               |
 
@@ -54,7 +54,7 @@ Then read `references/stack.md` for the canonical shapes before writing code.
 | Monorepo        | **Turborepo + Bun workspaces**               | `apps/*` + `packages/*`, always both — even one app gets the layout                                                                                                                                                                                                          |
 | Package manager | **Bun**                                      | `packageManager: "bun@1.2.16"`, `bun.lock` committed, never npm/pnpm/yarn                                                                                                                                                                                                    |
 | Framework       | **Next.js (App Router)**                     | latest stable; never Vite/CRA for an app                                                                                                                                                                                                                                     |
-| HTTP layer      | **Hono**                                     | mounted inside Next at `app/api/[[...route]]/route.ts` via `hono/vercel` — Mathias wants Hono, not bare route handlers. A standalone server (`apps/api`, Hono on Bun or a Cloudflare Worker) only when something genuinely can't live in the Next app; never Express/Fastify |
+| HTTP layer      | **Hono**                                     | mounted inside Next at `app/api/[[...route]]/route.ts` via `hono/vercel` — Hono, not bare route handlers. A standalone server (`apps/api`, Hono on Bun or a Cloudflare Worker) only when something genuinely can't live in the Next app; never Express/Fastify |
 | Lint + format   | **Biome**                                    | tabs, double quotes — deletes Prettier _and_ ESLint                                                                                                                                                                                                                          |
 | State           | **Jotai**                                    | module-level `atom` + a tiny `useX` hook — replaces Zustand/Redux/Context                                                                                                                                                                                                    |
 | Rendering       | **Server-first**                             | render on the server unless interactivity forces a client component; `Unsuspended`/`Suspense`/`Skeleton` triple around every await                                                                                                                                           |
@@ -74,14 +74,14 @@ Then read `references/stack.md` for the canonical shapes before writing code.
 
 ### House packages
 
-These are Mathias' own packages, and they live in `~/Documents` as well as on npm. **Read the source there when an API question comes up** — it is the current answer, the published README may lag. Install the pinned version unless a newer one is out.
+Published on npm, and preferred over a third-party equivalent. **Read the package's own README or source when an API question comes up** rather than guessing. Install the pinned version unless a newer one is out.
 
-| Package        | Pin     | Source                    | What it gives you                                                                                                                                                              |
-| -------------- | ------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@mrpc/core`   | `0.5.0` | `~/Documents/mrpc`        | End-to-end typed RPC, zero dependencies. `init()` and `RPCError` from the root, plus `/client` and `/server` subpaths                                                          |
-| `@mckio/utils` | `0.4.0` | `~/Documents/mckio-utils` | `tryCatch` and `AsyncReturnType` from the root; `createLogger` behind `@mckio/utils/logger`, so importing the logger doesn't drag it into a bundle that only wanted `tryCatch` |
-| `@mckio/next`  | `0.2.0` | `~/Documents/mckio-next`  | `createSeo()` at `@mckio/next/seo` — canonical + hreflang alternates, OG/Twitter metadata, localized sitemap and robots, JSON-LD builders                                      |
-| `@mckio/cli`   | `0.1.0` | `~/Documents/mckio-cli`   | `mckio env:pull` — a Doppler config into a local env file, atomically and `0600`                                                                                               |
+| Package | Pin | What it gives you |
+|---|---|---|
+| `@mrpc/core` | `0.5.0` | End-to-end typed RPC, zero dependencies. `init()` and `RPCError` from the root, plus `/client` and `/server` subpaths |
+| `@mckio/utils` | `0.4.0` | `tryCatch` and `AsyncReturnType` from the root; `createLogger` behind `@mckio/utils/logger`, so importing the logger doesn't drag it into a bundle that only wanted `tryCatch` |
+| `@mckio/next` | `0.2.0` | `createSeo()` at `@mckio/next/seo` — canonical + hreflang alternates, OG/Twitter metadata, localized sitemap and robots, JSON-LD builders |
+| `@mckio/cli` | `0.1.0` | `mckio env:pull` — a Doppler config into a local env file, atomically and `0600` |
 
 Runtimes pin to **Bun `1.2.16`** and **Biome `2.6.11`**; bump `biome.json`'s `$schema` to whatever actually installed. `assets/biome.json` uses `linter.rules.preset`, which **needs Biome 2.6 or newer** — on 2.0.x it fails to deserialize and nothing runs, so a repo pinned to an older Biome gets the bump in the same step that takes the config.
 
@@ -194,7 +194,7 @@ An old Node repo is usually built on a stack that has simply aged out. **None of
 
 | Aged out                                                            | Replaced by                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Express**                                                         | **Hono mounted in Next**, at `app/api/[[...route]]/route.ts`. Ask once whether he wants a standalone service instead (`apps/api` on Bun, or a Cloudflare Worker like his other apps) — but the default is Hono inside the Next app, and it is never Express or Fastify. Verified working on Next 16.4 + Hono 4.13: one `new Hono().basePath("/api")`, `export const GET = handle(app)` / `POST` from `hono/vercel`. Better Auth and mrpc both mount onto it as fetch handlers. |
+| **Express**                                                         | **Hono mounted in Next**, at `app/api/[[...route]]/route.ts`. Ask once whether a standalone service is wanted instead (`apps/api` on Bun, or a Cloudflare Worker, matching the other apps) — but the default is Hono inside the Next app, and it is never Express or Fastify. Verified working on Next 16.4 + Hono 4.13: one `new Hono().basePath("/api")`, `export const GET = handle(app)` / `POST` from `hono/vercel`. Better Auth and mrpc both mount onto it as fetch handlers. |
 | **EJS**, Handlebars, Pug, Mustache                                  | React server components. Server-rendered templates map onto the App Router almost directly — the view becomes `components/pages/*`, the Express route becomes a thin `page.tsx` re-export.                                                                                                                                                                                                                                                                                     |
 | **nodemon**, `ts-node`, `tsx`                                       | `next dev` for an app, `bun --watch` / `bun --hot` for a standalone server. Bun runs TypeScript directly, so the whole transpile-and-watch layer disappears.                                                                                                                                                                                                                                                                                                                   |
 | **npm**, yarn, pnpm                                                 | Bun. Delete the old lockfile in the same commit that adds `bun.lock`.                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -214,7 +214,7 @@ Watch for **phantom dependencies** while you're in there — an old app often im
 
 ## READMEs
 
-Emoji-rich, in the `@emeline` house style — see `references/readme-style.md`. Every workspace gets one; the root one carries the overview table and the annotated project-structure tree.
+**Run the `readmes` skill.** It owns the house README style and writes the set — root plus one per workspace — and it ends with a link and command check. Writing them by hand from here duplicates a style guide that will drift.
 
 ## Code conventions
 

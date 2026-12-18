@@ -1,6 +1,6 @@
 # A Next.js app, end to end
 
-Every shape here is lifted from a working app (`@node-editor/web`). Copy the structure, not the domain.
+Every shape here is lifted from a working app. Names like `@scope/web` and the Dashboard/Users examples are placeholders — copy the structure, not the domain.
 
 ## Layout
 

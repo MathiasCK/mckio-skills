@@ -35,7 +35,7 @@ Private, unversioned, no dependencies of its own beyond the toolchain:
 	"description": "<one sentence — what the repo is>",
 	"keywords": ["<scope>", "monorepo", "turborepo", "bun", "workspaces", "nextjs", "typescript"],
 	"license": "MIT",
-	"author": "Mathias Kolberg",
+	"author": "<author>",
 	"workspaces": ["apps/*", "packages/*"],
 	"packageManager": "bun@1.2.16",
 	"scripts": {
@@ -96,7 +96,7 @@ The CI swap is two steps, not one, and the order matters — `setup-node`'s pnpm
 
 `workspace:^` for internal dependencies works identically in both, so nothing in `packages/` changes.
 
-Two behavioural differences worth saying out loud before he picks:
+Two behavioural differences worth saying out loud before the choice is made:
 
 - **pnpm's `node_modules` is symlinked and strict; Bun's is hoisted.** A package that imports something it never declared works under Bun and fails under pnpm. That is pnpm being right, but it means a dependency the house stack usually gets away with may need declaring.
 - **pnpm has no runtime.** `bun --watch`, `bun --hot` and running a `.ts` entry point directly all disappear; a standalone server needs `tsx` or `node --watch` with a build. Next apps and Workers are unaffected, since `next dev` and `wrangler dev` bring their own.

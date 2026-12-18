@@ -1,6 +1,6 @@
 # A Cloudflare Worker
 
-Modelled on `@resume/worker`. A Worker in this house is a small, single-purpose service: a webhook receiver, a queue consumer, a scheduled job, a proxy. Anything that wants a page belongs in the Next app.
+A Worker on this stack is a small, single-purpose service: a webhook receiver, a queue consumer, a scheduled job, a proxy. Anything that wants a page belongs in the Next app.
 
 ## Layout
 

@@ -1,6 +1,6 @@
 # The shapes
 
-Canonical file shapes, lifted from `@resume/builder` and `@emeline/dashboard`. Match these exactly — the value is that every repo looks the same.
+Canonical file shapes. Match these exactly — the value is that every repo looks the same.
 
 ## Pages — `page.tsx` is a re-export, nothing else
 
@@ -217,7 +217,7 @@ A component that fetches exports `X` and `XSkeleton` **from the same file**, so 
 </Skeleton>;
 ```
 
-`fitContent` hugs the content; otherwise it fills the width. Pass `className="h-64 w-full"` for a block with no text to measure. Copy the primitive from `@emeline/dashboard` (`components/ui/skeleton.tsx`) — it is ~40 lines and takes `height`, `width`, `absolute`, `fitContent` and `as`.
+`fitContent` hugs the content; otherwise it fills the width. Pass `className="h-64 w-full"` for a block with no text to measure. The primitive lives at `components/ui/skeleton.tsx` — around 40 lines, taking `height`, `width`, `absolute`, `fitContent` and `as`.
 
 ## Queries and mutations
 
@@ -422,7 +422,7 @@ A bare `{…}` body comes back as a zod `Required` error on an empty path, which
 
 ## Comments — don't
 
-**Mathias does not want comments in his code.** The philosophy is that readable code doesn't need them: if a block needs explaining, the fix is a clearer name or a smaller function, not a sentence above it. Default to **zero** comments — no file headers, no section banners, no JSDoc on ordinary functions, no "// the guard is the floor" asides.
+**No comments in the code.** The philosophy is that readable code doesn't need them: if a block needs explaining, the fix is a clearer name or a smaller function, not a sentence above it. Default to **zero** comments — no file headers, no section banners, no JSDoc on ordinary functions, no "// the guard is the floor" asides.
 
 That includes the explanatory kind that feels helpful. A rationale comment is still a comment; put the reasoning in the commit message or the README, where it doesn't rot next to the code.
 
