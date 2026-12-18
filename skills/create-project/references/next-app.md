@@ -1,6 +1,6 @@
 # A Next.js app, end to end
 
-Every shape here is lifted from a working app. Names like `@scope/web` and the Dashboard/Users examples are placeholders — copy the structure, not the domain.
+What `mckio new next` emits, and the shapes to match when extending it. Names like `@scope/web` and the Dashboard/Users examples are placeholders — copy the structure, not the domain.
 
 ## Layout
 

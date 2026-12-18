@@ -1,6 +1,6 @@
 ---
 name: readmes
-description: Write or refresh the README files in a repo — the root one with its overview table, annotated project tree and stack list, plus one per workspace under apps/ and packages/, in the emoji-rich house style. Use when asked to "write a README", "update the README", "add READMEs", "document this repo", "the README is out of date", when a new workspace has no README, or as the last step of create-project and repo-upgrades.
+description: Write or refresh a repo's README set — the root one plus one per workspace under apps/ and packages/, in the emoji-rich house style. Use when asked to write, update or refresh a README, document a repo, when a workspace has no README, or as the last step of create-project and repo-upgrades.
 ---
 
 # READMEs

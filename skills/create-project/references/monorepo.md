@@ -1,6 +1,6 @@
 # The root
 
-What step 1 writes, before any app exists.
+What `mckio new repo` emits, and what to write by hand if the CLI is unavailable. Read it to understand the generated repo before extending it.
 
 ## Layout
 
@@ -69,7 +69,7 @@ Without it Bun may write the binary `bun.lockb`. The house stack commits the **t
 
 ## If not Bun
 
-Round 1 Q2 can come back pnpm. It is not a one-line swap: six things move, and missing one leaves a repo that works locally and breaks in CI.
+Round 1 Q2 can come back pnpm. `mckio new repo --pm=pnpm` does all of this for you — the table is here so you can read the generated repo, and so the by-hand path has a checklist. It is not a one-line swap: six things move, and missing one leaves a repo that works locally and breaks in CI.
 
 | | Bun | pnpm |
 |---|---|---|

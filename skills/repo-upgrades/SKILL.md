@@ -1,7 +1,6 @@
 ---
-
 name: repo-upgrades
-description: Modernize an older personal/portfolio repo onto the house stack — Turborepo + Bun workspaces (apps/ + packages/), Next.js (App Router) instead of Vite/CRA, Jotai + TanStack Query, @mrpc/core + ofetch for data, @mckio/utils (tryCatch, AsyncReturnType), @mckio/next/seo, Biome instead of Prettier/ESLint, ~/ path alias, thin page.tsx re-exports, .vscode setup and emoji-rich READMEs. Use when the user wants to "freshen up", "modernize", "upgrade", "rewrite" or "migrate" one of their own repos, move an app off Vite to Next, convert a single-package repo into a monorepo, or says a project "is old and needs a refresh".
+description: Modernize an old repo onto the house stack — Turborepo + Bun workspaces, Next.js App Router, Biome, and the house packages. Use when the user wants to "modernize", "freshen up", "upgrade" or "rewrite" one of their own repos, move an app off Vite or CRA to Next, or convert a single package into a monorepo.
 ---
 
 # Repo upgrades — the house stack
@@ -30,8 +29,8 @@ Two rules override everything below.
 > ```
 >
 > Then **wait to be told it's committed** before starting the next step. Staging is welcome —
-> it makes the user's `git commit -m "…"` one command. A step must leave the repo in a working state
-> (`bun run typecheck` and `bun run lint` pass, or the step says explicitly why not yet). Sketch
+> it makes the user's `git commit -m "…"` one command. A step must leave the repo **green** —
+> `bun run typecheck` and `bun run lint` both pass, or the step says outright why not yet. Sketch
 > the full step list up front so the shape of the work is visible.
 
 ## Questions to ask first
@@ -156,7 +155,7 @@ Bump the Biome `$schema` version to the one actually installed.
 
 ## Suggested step order
 
-Each line is one commit. Adjust to the repo, keep the granularity.
+Each line is one commit, and every step ends green. Adjust to the repo, keep the granularity.
 
 1. **Scaffold the monorepo** — root `package.json` (workspaces + turbo scripts), `turbo.json`, `tsconfig.base.json`, `.gitignore`. Old app still builds where it stands.
 2. **Move the app** into `apps/web` with `git mv` so history follows. Nothing else changes.
@@ -177,6 +176,8 @@ Each line is one commit. Adjust to the repo, keep the granularity.
 ## Dead weight
 
 Always do a deliberate removal pass — an old repo carries more cruft than it looks like, and leaving it in undercuts the point of the refresh. Obvious stale config goes early (it is usually part of whatever step replaces it); the real sweep goes **late**, once the rewrites have orphaned things.
+
+The pass is done when **every file and every dependency in the tree is accounted for**: imported somewhere, loaded by convention, or deleted. Report the counts in the hand-over — files removed, dependencies removed.
 
 - **Files nothing imports.** Check before deleting — a reverse grep for the basename across the repo, and remember entry points, route files and anything loaded by convention are referenced by the framework, not by an import.
 - **Scaffolding from a generator** that was never used — default `wwwroot`/`public` assets, sample components, starter CSS, `App.test.tsx`, vendored jQuery/Bootstrap in a project that uses neither.

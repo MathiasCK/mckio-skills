@@ -1,6 +1,6 @@
 # A Cloudflare Worker
 
-A Worker on this stack is a small, single-purpose service: a webhook receiver, a queue consumer, a scheduled job, a proxy. Anything that wants a page belongs in the Next app.
+What `mckio new worker` emits, and the shapes to match when extending it. A Worker on this stack is a small, single-purpose service: a webhook receiver, a queue consumer, a scheduled job, a proxy. Anything that wants a page belongs in the Next app.
 
 ## Layout
 
