@@ -8,6 +8,7 @@ Each one encodes a decision I'd otherwise re-explain every time: what stack a ne
 
 | Skill | What it does |
 | --- | --- |
+| [`create-project`](skills/create-project/SKILL.md) | 🌱 Scaffolds a new repo from nothing: grills you about the shape (monorepo, which apps, Tailwind, `@mrpc/core`, bindings), then builds it — Turborepo + Bun root, Next apps with the `page.tsx` re-export and Unsuspended/Suspense/Skeleton triple, Cloudflare Workers, shared packages. |
 | [`repo-upgrades`](skills/repo-upgrades/SKILL.md) | 🏗️ Rebuilds an older repo onto the current house stack: monorepo layout, Vite/CRA → Next App Router, Zustand/Context → Jotai, an `@mrpc/core` data layer, Prettier/ESLint → Biome, a deliberate dead-weight pass, and emoji-rich READMEs. One commit per step, and it stops for you to run each one. |
 
 ## 📦 Install

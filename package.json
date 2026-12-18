@@ -1,8 +1,8 @@
 {
 	"name": "@mckio-skills",
-	"version": "0.1.0",
+	"version": "0.3.0",
 	"private": true,
-	"description": "Mathias' agent skills — the house stack, written down so every repo gets built the same way.",
+	"description": "Mathias' agent skills \u2014 the house stack, written down so every repo gets built the same way.",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/MathiasCK/mckio-skills.git"
