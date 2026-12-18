@@ -27,6 +27,8 @@ The symlink is why this repo is the single source of truth: `~/.claude/skills/<n
 
 Run `claude plugin validate . --strict` after touching either manifest.
 
+**Bump `version` in `.claude-plugin/plugin.json` whenever a skill changes.** A marketplace install only reinstalls when that field moves, so a skill edited without a bump reaches nobody who installed the plugin. There are no changesets here: it is a hand-bump, and it belongs in the same commit as the change. Keep `package.json`'s `version` in step with it.
+
 ## House packages come first
 
 Every skill that writes TypeScript reaches for Mathias' own packages before anything off npm, and they live in `~/Documents` as well as on npm — **read the source there** when an API question comes up, since a published README can lag:
