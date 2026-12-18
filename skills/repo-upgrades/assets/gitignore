@@ -1,0 +1,28 @@
+.DS_Store
+
+# SSL certificates
+certificates
+
+# Node modules (all folders and subfolders)
+**/node_modules/
+
+# Turborepo cache (all folders and subfolders)
+**/.turbo
+
+# Next.js
+**/.next/
+**/out/
+
+# TypeScript incremental build info
+**/*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables (all folders and subfolders)
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Vercel
+.vercel
+
+.claude/settings.local.json

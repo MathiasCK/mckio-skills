@@ -1,0 +1,20 @@
+{
+	"name": "@mckio-skills",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Mathias' agent skills — the house stack, written down so every repo gets built the same way.",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/MathiasCK/mckio-skills.git"
+	},
+	"license": "MIT",
+	"packageManager": "bun@1.2.16",
+	"scripts": {
+		"link": "bash scripts/link-skills.sh",
+		"format": "biome format --write .",
+		"lint": "biome check ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.11"
+	}
+}

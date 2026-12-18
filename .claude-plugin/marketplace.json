@@ -1,0 +1,17 @@
+{
+	"name": "mckio",
+	"owner": {
+		"name": "Mathias Kolberg",
+		"url": "https://github.com/MathiasCK"
+	},
+	"description": "Mathias' agent skills, as an installable Claude Code plugin.",
+	"plugins": [
+		{
+			"name": "mckio-skills",
+			"source": "./",
+			"description": "The house stack written down — repo upgrades onto Turborepo + Bun + Next, with @mrpc/core and the @mckio/* packages.",
+			"category": "engineering",
+			"keywords": ["skills", "turborepo", "bun", "nextjs", "monorepo"]
+		}
+	]
+}

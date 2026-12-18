@@ -1,0 +1,14 @@
+{
+	"name": "mckio-skills",
+	"version": "0.1.0",
+	"description": "Mathias' agent skills: the house stack written down — Turborepo + Bun, Next App Router, @mrpc/core, @mckio/utils, Biome — so every repo gets built the same way.",
+	"author": {
+		"name": "Mathias Kolberg",
+		"url": "https://github.com/MathiasCK"
+	},
+	"homepage": "https://github.com/MathiasCK/mckio-skills",
+	"repository": "https://github.com/MathiasCK/mckio-skills",
+	"license": "MIT",
+	"keywords": ["skills", "turborepo", "bun", "nextjs", "biome", "monorepo"],
+	"skills": ["./skills/repo-upgrades"]
+}
